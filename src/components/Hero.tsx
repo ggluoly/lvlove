@@ -62,10 +62,13 @@ export function Hero({ photos }: HeroProps) {
       <div className="hero__content container">
         <p className="eyebrow hero__eyebrow">{siteConfig.eyebrow}</p>
         <h1>{siteConfig.title}</h1>
-        <p className="hero__together" aria-label={`今天是我们在一起的第 ${daysTogether} 天！`}>
-          <span className="hero__together-copy">今天是我们在一起的第</span>
-          <span className="hero__together-days"><i className="hero__together-heart hero__together-heart--left" aria-hidden="true">♥</i><strong>{daysTogether}</strong><i className="hero__together-heart hero__together-heart--right" aria-hidden="true">♥</i><i className="hero__together-spark" aria-hidden="true">✦</i></span>
-          <span className="hero__together-copy">天！</span>
+        <p className="hero__together" aria-label={`今天应该是我们在一起的第 ${daysTogether} 天！（止于92天？！）`}>
+          <span className="hero__together-main">
+            <span className="hero__together-copy">今天<span className="hero__together-should">应该</span>是我们在一起的第</span>
+            <span className="hero__together-days"><i className="hero__together-heart hero__together-heart--left" aria-hidden="true">♥</i><strong>{daysTogether}</strong><i className="hero__together-heart hero__together-heart--right" aria-hidden="true">♥</i><i className="hero__together-spark" aria-hidden="true">✦</i></span>
+            <span className="hero__together-copy">天！</span>
+          </span>
+          <span className="hero__together-ending">（止于92天？！）</span>
           {isAnniversary && <span className="hero__anniversary-note">9.25 · 我们的恋爱纪念日 <span aria-hidden="true">♡</span></span>}
         </p>
         <div className="hero__footer">

@@ -53,7 +53,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .hero__statement { max-width: 340px; margin: 0; color: #fff0e8; font-size: clamp(1rem, 1.7vw, 1.22rem); letter-spacing: 0.015em; line-height: 1.7; animation: fade-rise 700ms 280ms both; }
 .hero__footer { display: flex; gap: 24px; align-items: end; justify-content: space-between; animation: fade-rise 700ms 360ms both; }
 .hero__archive-meta { display: grid; gap: 12px; }
-.hero__together { position: relative; display: flex; align-items: baseline; width: fit-content; max-width: 100%; margin: 4px 0 52px; padding: 4px 8px 8px 0; color: #ffedf0; font-family: 'Ma Shan Zheng', 'STKaiti', 'KaiTi', serif; font-size: clamp(1.24rem, 2.15vw, 1.68rem); letter-spacing: .06em; line-height: 1.1; text-shadow: 0 2px 12px rgb(111 39 54 / 34%); animation: together-title-in 850ms cubic-bezier(.2,.75,.25,1) 440ms both; }
+.hero__together { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; width: fit-content; max-width: 100%; margin: 4px 0 52px; padding: 4px 8px 8px 0; color: #ffedf0; font-family: 'Ma Shan Zheng', 'STKaiti', 'KaiTi', serif; font-size: clamp(1.24rem, 2.15vw, 1.68rem); letter-spacing: .06em; line-height: 1.1; text-shadow: 0 2px 12px rgb(111 39 54 / 34%); animation: together-title-in 850ms cubic-bezier(.2,.75,.25,1) 440ms both; }
+.hero__together-main { display: inline-flex; align-items: baseline; white-space: nowrap; }
+.hero__together-should, .hero__together-ending { position: relative; z-index: 1; color: #000; }
+.hero__together-ending { white-space: nowrap; }
 .hero__together::after { position: absolute; right: 0; bottom: 0; left: 0; height: 7px; content: ''; background: linear-gradient(90deg, transparent, rgb(255 188 190 / 52%) 15%, rgb(255 229 197 / 76%) 52%, rgb(255 173 183 / 48%) 86%, transparent); border-radius: 50%; filter: blur(1px); opacity: .75; transform: rotate(-1.5deg); }
 .hero__together-copy { position: relative; z-index: 1; white-space: nowrap; }
 .hero__together-days { position: relative; z-index: 1; display: inline-grid; place-items: center; min-width: 1.42em; margin: 0 .15em 0 .19em; }
@@ -272,7 +275,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .hero__content { padding-bottom: 66px; }
   .hero h1 { font-size: clamp(3.5rem, 18vw, 6.3rem); }
   .hero__footer { display: grid; gap: 24px; align-items: start; }
-  .hero__together { margin-bottom: 38px; font-size: clamp(1.16rem, 6vw, 1.52rem); letter-spacing: .04em; }
+  .hero__together { margin-bottom: 38px; font-size: clamp(1rem, 5.1vw, 1.42rem); letter-spacing: .04em; }
   .hero--anniversary .hero__together { margin-bottom: 66px; }
   .hero__together strong { font-size: 1.78em; }
   .hero__anniversary-note { top: calc(100% + 5px); max-width: calc(100vw - 32px); padding: 6px 13px 8px 12px; font-size: clamp(1.25rem, 6.4vw, 1.58rem); letter-spacing: .055em; border-left-width: 4px; border-radius: 3px 17px 17px 3px; }
