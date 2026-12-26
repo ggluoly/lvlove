@@ -32,10 +32,10 @@ async function getGitDate(filePath) {
   }
 }
 
-async function detectCaptureDate(filePath) {
+async function detectCaptureDate(filePath, fileBuffer) {
   const filename = path.basename(filePath)
   try {
-    const exif = await exifr.parse(filePath, ['DateTimeOriginal', 'CreateDate'])
+    const exif = await exifr.parse(fileBuffer, ['DateTimeOriginal', 'CreateDate'])
     const date = exif?.DateTimeOriginal ?? exif?.CreateDate
     if (date instanceof Date && !Number.isNaN(date.getTime())) return { date, source: 'exif' }
   } catch {
@@ -63,12 +63,13 @@ if (sourceFiles.length === 0) {
 }
 
 const photos = await Promise.all(sourceFiles.map(async (filePath) => {
-  const capture = await detectCaptureDate(filePath)
+  const fileBuffer = await readFile(filePath)
+  const capture = await detectCaptureDate(filePath, fileBuffer)
   return {
     filePath,
     filename: path.basename(filePath),
     capture,
-    hash: await contentHash(filePath),
+    hash: createHash('sha256').update(fileBuffer).digest('hex'),
   }
 }))
 

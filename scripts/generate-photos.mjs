@@ -46,9 +46,9 @@ async function getGitDate(filePath) {
   }
 }
 
-async function detectCapturedAt(filePath, filename, imported) {
+async function detectCapturedAt(fileBuffer, filePath, filename, imported) {
   try {
-    const exif = await exifr.parse(filePath, ['DateTimeOriginal', 'CreateDate'])
+    const exif = await exifr.parse(fileBuffer, ['DateTimeOriginal', 'CreateDate'])
     const date = exif?.DateTimeOriginal ?? exif?.CreateDate
     if (date instanceof Date && !Number.isNaN(date.getTime())) return { date, source: 'exif' }
   } catch {
@@ -138,13 +138,14 @@ for (const filename of files) {
   const parsed = parseStandardFilename(filename)
   if (!parsed) throw new Error(`非法照片文件名：${filename}。请使用 YYYYMMDDNNN.ext 格式。`)
   const filePath = path.join(photosDirectory, filename)
-  const captured = await detectCapturedAt(filePath, filename, importMetadata[filename])
+  const fileBuffer = await readFile(filePath)
+  const captured = await detectCapturedAt(fileBuffer, filePath, filename, importMetadata[filename])
   const image = sharp(filePath).rotate()
   const imageMetadata = await image.metadata()
   if (!imageMetadata.width || !imageMetadata.height) throw new Error(`无法读取图片尺寸：${filename}`)
 
   const id = path.parse(filename).name
-  const sourceHash = createHash('sha256').update(await readFile(filePath)).digest('hex')
+  const sourceHash = createHash('sha256').update(fileBuffer).digest('hex')
   const assets = await outputPhotoAssets(filePath, id, sourceHash)
   const supplemental = safeMetadata(metadata[filename], filename)
   const capturedAt = toLocalIsoDateTime(captured.date)
