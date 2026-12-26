@@ -4,6 +4,7 @@ import { createPortal } from 'react-dom'
 import type { AnimationEvent, FormEvent, MouseEvent } from 'react'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 import type { Letter } from '../types/letter'
+import { LETTER_GATE_QUESTION, isLetterGateAnswer } from '../utils/letter-gate'
 import { fullDateFormatter } from '../utils/photos'
 import { LetterEnvelope } from './LetterEnvelope'
 import { LetterContent } from './LetterContent'
@@ -11,10 +12,9 @@ import { LetterContent } from './LetterContent'
 interface LetterViewerProps {
   letter: Letter
   onClose: () => void
+  initiallyUnlocked?: boolean
+  onUnlocked?: () => void
 }
-
-const GATE_QUESTION = '恋爱纪念日？'
-const GATE_ANSWER = '中秋节'
 
 type Phase = 'locked' | 'unlocking' | 'centering' | 'unsealing' | 'opening' | 'extracting' | 'unfolding' | 'revealing' | 'reading'
 
@@ -28,7 +28,7 @@ const sequence: Partial<Record<Phase, { next: Phase; duration: number; animation
   revealing: { next: 'reading', duration: 950, animation: 'letter-content-in' },
 }
 
-export function LetterViewer({ letter, onClose }: LetterViewerProps) {
+export function LetterViewer({ letter, onClose, initiallyUnlocked = false, onUnlocked }: LetterViewerProps) {
   const reducedMotion = useReducedMotion()
   const closeButton = useRef<HTMLButtonElement>(null)
   const answerInput = useRef<HTMLInputElement>(null)
@@ -39,7 +39,7 @@ export function LetterViewer({ letter, onClose }: LetterViewerProps) {
   const closeAction = useRef(onClose)
   closeAction.current = onClose
   const letterDate = fullDateFormatter.format(new Date(`${letter.date}T00:00:00`))
-  const [phase, setPhase] = useState<Phase>('locked')
+  const [phase, setPhase] = useState<Phase>(() => initiallyUnlocked ? (reducedMotion ? 'reading' : 'centering') : 'locked')
   const [answer, setAnswer] = useState('')
   const [wrongAnswer, setWrongAnswer] = useState(false)
   const showGate = phase === 'locked' || phase === 'unlocking'
@@ -92,7 +92,7 @@ export function LetterViewer({ letter, onClose }: LetterViewerProps) {
     if (!returnFocus.current && document.activeElement instanceof HTMLElement) returnFocus.current = document.activeElement
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    answerInput.current?.focus({ preventScroll: true })
+    ;(answerInput.current ?? closeButton.current)?.focus({ preventScroll: true })
     const root = document.getElementById('root')
     const wasInert = root?.inert ?? false
     if (root) root.inert = true
@@ -139,7 +139,8 @@ export function LetterViewer({ letter, onClose }: LetterViewerProps) {
   const onAnswerSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (phase !== 'locked') return
-    if (answer.trim() === GATE_ANSWER) {
+    if (isLetterGateAnswer(answer)) {
+      onUnlocked?.()
       setPhase(reducedMotion ? 'reading' : 'unlocking')
       setWrongAnswer(false)
       return
@@ -158,7 +159,7 @@ export function LetterViewer({ letter, onClose }: LetterViewerProps) {
         {showGate && (
           <form className="letter-viewer__gate" onSubmit={onAnswerSubmit} inert={phase !== 'locked'}>
             <span className="letter-viewer__gate-icon" aria-hidden="true"><Lock /></span>
-            <p className="letter-viewer__gate-question">{GATE_QUESTION}</p>
+            <p className="letter-viewer__gate-question">{LETTER_GATE_QUESTION}</p>
             <input
               ref={answerInput}
               type="text"

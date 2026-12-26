@@ -15,6 +15,7 @@ import { Timeline } from './components/Timeline'
 import { siteConfig } from './data/site-config'
 import type { Letter, LetterManifest } from './types/letter'
 import type { Photo, PhotoManifest, SortOrder } from './types/photo'
+import { isLetterGateUnlocked, rememberLetterGateUnlocked } from './utils/letter-gate'
 import { groupPhotosByYearAndMonth, searchablePhotoText, sortPhotos } from './utils/photos'
 import { assetUrl } from './utils/url'
 
@@ -121,6 +122,11 @@ function LettersPage() {
   const [loadError, setLoadError] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
   const [selected, setSelected] = useState<Letter | null>(null)
+  const [gateUnlocked, setGateUnlocked] = useState(isLetterGateUnlocked)
+  const unlockGate = () => {
+    rememberLetterGateUnlocked()
+    setGateUnlocked(true)
+  }
 
   useEffect(() => {
     const controller = new AbortController()
@@ -154,7 +160,7 @@ function LettersPage() {
     ) : (
       <section className="letters-page__empty"><h2>有些话，正在落笔</h2><p>下一封信，会在这里等你。</p></section>
     )}
-    {selected && <LetterViewer key={selected.id} letter={selected} onClose={() => setSelected(null)} />}
+    {selected && <LetterViewer key={selected.id} letter={selected} onClose={() => setSelected(null)} initiallyUnlocked={gateUnlocked} onUnlocked={unlockGate} />}
   </main>
 }
 
