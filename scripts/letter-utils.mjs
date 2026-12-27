@@ -41,7 +41,7 @@ export function isValidIsoDate(value) {
 
 export function formatLetterTitleFromDate(date) {
   const [year, month, day] = date.split('-')
-  return `${month}${day}${year.slice(-2)}`
+  return `${month}${day}-${year.slice(-2)}`
 }
 
 export function splitParagraphs(body) {

@@ -56,9 +56,9 @@ describe('日期校验', () => {
 })
 
 describe('信件默认标题', () => {
-  it('按 date 生成 MMDDYY 标题', () => {
-    expect(formatLetterTitleFromDate('2026-12-27')).toBe('122726')
-    expect(formatLetterTitleFromDate('2027-01-05')).toBe('010527')
+  it('按 date 生成 MMDD-YY 标题', () => {
+    expect(formatLetterTitleFromDate('2026-12-27')).toBe('1227-26')
+    expect(formatLetterTitleFromDate('2027-01-05')).toBe('0105-27')
   })
 })
 
