@@ -2,6 +2,7 @@ import { readdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import {
   compareLettersByDateDescending,
+  formatLetterTitleFromDate,
   isValidIsoDate,
   parseFrontmatter,
   parseLetterFilename,
@@ -38,12 +39,12 @@ for (const filename of filenames) {
   const raw = await readFile(filePath, 'utf8')
   const { data, body } = parseFrontmatter(raw)
 
-  if (!data.title || typeof data.title !== 'string' || !data.title.trim()) {
-    throw new Error(`信件缺少标题（title）：${filename}`)
-  }
   if (!isValidIsoDate(data.date)) {
     throw new Error(`信件日期无效或缺失（date，需为 YYYY-MM-DD 格式）：${filename}`)
   }
+  const title = typeof data.title === 'string' && data.title.trim()
+    ? data.title.trim()
+    : formatLetterTitleFromDate(data.date)
 
   if (!body.trim()) {
     throw new Error(`信件正文为空：${filename}`)
@@ -58,7 +59,7 @@ for (const filename of filenames) {
   letters.push({
     id,
     order: parsedName.order,
-    title: data.title.trim(),
+    title,
     date: data.date,
     signature: typeof data.signature === 'string' && data.signature.trim() ? data.signature.trim() : '林',
     content: body,

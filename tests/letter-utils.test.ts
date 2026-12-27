@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   compareLettersByDateDescending,
+  formatLetterTitleFromDate,
   isValidIsoDate,
   parseFrontmatter,
   parseLetterFilename,
@@ -51,6 +52,13 @@ describe('日期校验', () => {
     expect(isValidIsoDate('2026-02-30')).toBe(false)
     expect(isValidIsoDate('not-a-date')).toBe(false)
     expect(isValidIsoDate(undefined)).toBe(false)
+  })
+})
+
+describe('信件默认标题', () => {
+  it('按 date 生成 MMDDYY 标题', () => {
+    expect(formatLetterTitleFromDate('2026-12-27')).toBe('122726')
+    expect(formatLetterTitleFromDate('2027-01-05')).toBe('010527')
   })
 })
 

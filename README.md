@@ -158,4 +158,5 @@ signature: 林
 - `npm run dev` 启动前会生成信件数据；开发过程中修改 `.md` 后，运行 `npm run generate:letters` 并刷新页面。
 - `npm run build` 会自动生成 `public/letters.json`；此文件无需提交，提交 `letters/*.md` 即可。
 - 现有信件示例可直接替换正文、日期、标题与落款。信件按日期倒序排列。
+- 未填写 `title` 或只填写空白时，默认按信件 `date` 生成 `MMDDYY` 标题，例如 `2026-12-27` 会生成 `122726`。
 - `signature` 未填写或为空时，落款默认为「林」；填写其他名字时使用该名字。

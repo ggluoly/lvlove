@@ -39,6 +39,11 @@ export function isValidIsoDate(value) {
   return date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day
 }
 
+export function formatLetterTitleFromDate(date) {
+  const [year, month, day] = date.split('-')
+  return `${month}${day}${year.slice(-2)}`
+}
+
 export function splitParagraphs(body) {
   return body
     .split(/\r?\n\s*\r?\n/)
